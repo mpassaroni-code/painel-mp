@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1a7a5c">
+<link rel="icon" href="data:,">
+<title>PAINEL MP — Gestão Inteligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#14765a;--green2:#1a9e75;--pink:#d94f7a;--pink2:#f3a4bc;--bg:#f6f7f5;--card:#ffffff;--text:#17211d;--muted:#6b7a72;--line:#e3e9e5;--amber:#b7791f;--red:#c0392b;--radius:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#101613;--card:#1a221e;--text:#edf3ef;--muted:#9db0a6;--line:#2a3530}.savestatus{background:#17362a!important;color:#a9e6c6!important;border-color:#2a5a44!important}}
+.savestatus{margin-top:14px;background:#e6f4ee;border:1px solid #bfe3d2;color:#0f5c40;border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:600;line-height:1.45}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role=button],select,input,textarea{min-height:44px;font-family:inherit}
+h1,h2{font-family:Fraunces,serif;letter-spacing:-.02em}
+.layout{display:flex;min-height:100vh}
+/* SIDEBAR */
+.sidebar{width:264px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;padding:20px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 16px}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--green),var(--pink));color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.brand b{font-size:17px;display:block}.brand span{font-size:12px;color:var(--muted)}
+.navbtn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:12px;font-size:14.5px;font-weight:600;color:var(--text);cursor:pointer}
+.navbtn.active{background:linear-gradient(90deg,#e6f4ee,#fdeef3)}
+.navbtn .ico{width:22px;text-align:center}
+.sync{margin-top:auto;font-size:12px;padding:10px;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green2);margin-right:6px}
+/* MAIN */
+.main{flex:1;min-width:0;padding:22px 22px 110px;max-width:1180px;margin:0 auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.topbar h1{font-size:30px;margin:0}.topbar p{color:var(--muted);margin:4px 0 0}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:14.5px}
+.btn-primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff}
+.btn-pink{background:linear-gradient(135deg,var(--pink),#e86a8f);color:#fff}
+.btn-ghost{background:var(--card);border:1px solid var(--line);color:var(--text)}
+.btn-sm{min-height:38px;padding:8px 12px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpi small{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi strong{display:block;font-size:26px;margin-top:6px}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px}
+.card h2{margin:0 0 4px;font-size:20px}.card p.sub{color:var(--muted);margin:0 0 12px;font-size:14px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card);color:var(--text);font-size:15px}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 5px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;border-bottom:1px solid var(--line)}td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.b-ok{background:#e2f3ea;color:#0f6b4a}.b-warn{background:#fdf0d5;color:#8a5a00}.b-bad{background:#fde3e0;color:#a1261a}.b-pink{background:#fdeef3;color:#a12c52}.b-gray{background:#ecefec;color:#556}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--pink))}
+.section{display:none}.section.active{display:block}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap}.searchbar input{flex:1;min-width:200px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(10,20,15,.5);display:none;place-items:end center;z-index:60;padding:0}
+.modal.open{display:grid}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
+@media(min-width:700px){.modal{place-items:center;padding:16px}.sheet{border-radius:22px}}
+pre{background:#0f1a15;color:#d9f2e4;padding:14px;border-radius:12px;overflow:auto;font-size:12px;white-space:pre-wrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#17211d;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;display:none;z-index:99;max-width:92vw;text-align:center}
+.bottomnav{display:none}
+.quickbox textarea{min-height:90px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer;min-height:38px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.cols2{grid-template-columns:1fr}}
+@media(max-width:760px){
+.sidebar{display:none}
+.main{padding:16px 14px 120px}
+.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:50;padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));justify-content:space-around}
+.bottomnav button{border:0;background:transparent;font-size:10.5px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;min-height:52px;cursor:pointer}
+.bottomnav button.active{color:var(--green)}
+.bottomnav .bi{font-size:20px}
+.formgrid{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr 1fr}
+.topbar h1{font-size:25px}
+table thead{display:none}table tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}table td{display:block;border:0;padding:4px 6px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">MP</div><div><b>PAINEL MP</b><span>Gestão Inteligente<br>Mirella Passaroni · Fisioterapeuta</span></div></div>
+  <div id="sideNav"></div>
+  <div class="sync"><span class="dot" id="syncDot"></span><span id="syncText">Sincronizado</span><br><span id="saveStatusSide">✓ Salvamento automático ativado neste aparelho</span><br>Seg–Sex, 7h–19h · São Manuel – SP<br>CREFITO 3/266243-F</div>
+</aside>
+<div class="main">
+  <div class="topbar"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Visão do dia da sua clínica — terça, 8 de dezembro de 2026</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pink" onclick="go('rapido')">⚡ Lançamento rápido</button><button class="btn btn-primary" onclick="openPatient()">+ Novo paciente</button></div></div>
+  <div class="savestatus" id="saveStatus" role="status" aria-live="polite">✓ Salvamento automático ativado — tudo que você cadastrar fica salvo neste aparelho, mesmo ao fechar ou recarregar a página.</div>
+
+  <!-- DASHBOARD -->
+  <section class="section active" id="sec-dashboard">
+    <div class="grid" id="kpis"></div>
+    <div class="cols2">
+      <div class="card"><h2>Entradas x Saídas — mês</h2><p class="sub">Baseado nos lançamentos financeiros registrados neste aparelho.</p><div id="chartBars"></div></div>
+      <div class="card"><h2>Formas de pagamento</h2><p class="sub">Recebimentos do mês por forma de pagamento.</p><div id="chartPay"></div></div>
+    </div>
+    <div class="cols2">
+      <div class="card"><h2>🎂 Aniversariantes de dezembro</h2><p class="sub">Perfeito para mandar um parabéns no WhatsApp e fidelizar.</p><div id="birthdays"></div></div>
+      <div class="card"><h2>🔔 Lembretes de hoje</h2><p class="sub">Pacotes acabando, pagamentos pendentes e estoque baixo aparecem aqui automaticamente.</p><div id="reminders"></div>
+      <div style="margin-top:12px;display:flex;gap:8px"><input id="newReminder" placeholder="Novo lembrete… ex.: ligar para fornecedor"><button class="btn btn-ghost btn-sm" onclick="addReminder()">Adicionar</button></div></div>
+    </div>
+    <div class="card"><h2>Tabela de valores da clínica</h2><p class="sub">Seus preços atuais — referência rápida na hora de atender no WhatsApp.</p>
+    <div class="cols2"><div><b>Pilates (mensal)</b><table><tr><td>1x/semana</td><td><b>R$ 160</b></td></tr><tr><td>2x/semana</td><td><b>R$ 230</b></td></tr><tr><td>3x/semana</td><td><b>R$ 260</b></td></tr><tr><td>Kids (até 15 anos, 2x/sem)</td><td><b>R$ 150</b></td></tr></table></div>
+    <div><b>Fisioterapia</b><table><tr><td>Sessão avulsa</td><td><b>R$ 70</b></td></tr><tr><td>Pacote 5 sessões</td><td><b>R$ 330</b> · 45 dias</td></tr><tr><td>Pacote 10 sessões</td><td><b>R$ 630</b> · 90 dias</td></tr><tr><td>Pacote 15 sessões</td><td><b>R$ 890</b> · 120 dias</td></tr></table></div></div>
+    <p style="font-size:13px;color:var(--muted)">Terapias: Acupuntura R$ 150 · Auriculoterapia R$ 80 · Liberação miofascial R$ 120 · Dry needling R$ 150 · Kinesio taping R$ 60 · Ventosaterapia R$ 120 · Drenagem linfática R$ 120 · Massagem terapêutica R$ 120 · Botox com a Dani R$ 749 (até 3x sem juros) · Protocolo Remodela: sob avaliação. Pacotes são pré-pagos, pessoais e intransferíveis.</p></div>
+  </section>
+
+  <!-- PACIENTES -->
+  <section class="section" id="sec-pacientes">
+    <div class="card"><h2>Pacientes</h2><p class="sub">Cadastro completo, histórico de atendimentos e financeiro por paciente.</p>
+    <div class="searchbar"><input id="qPatient" placeholder="🔎 Buscar por nome…" oninput="renderPatients()"><button class="btn btn-primary" onclick="openPatient()">+ Novo paciente</button></div>
+    <div id="patientList" style="margin-top:12px"></div></div>
+  </section>
+
+  <!-- FISIO -->
+  <section class="section" id="sec-fisio">
+    <div class="card"><h2>Pacotes de Fisioterapia</h2><p class="sub">Pacotes de 5, 10, 15 e 20 sessões, com faltas, reposições e alerta quando estiver acabando (2 ou menos restantes).</p>
+    <button class="btn btn-primary" onclick="openPackage()">+ Novo pacote</button><div id="packageList" style="margin-top:12px"></div></div>
+    <div class="card"><h2>Sessões registradas</h2><div id="sessionList"></div></div>
+  </section>
+
+  <!-- PILATES -->
+  <section class="section" id="sec-pilates">
+    <div class="card"><h2>Alunos de Pilates</h2><p class="sub">Planos de 1x, 2x ou 3x por semana, mensalidade, pagamento e frequência.</p>
+    <button class="btn btn-primary" onclick="openPilates()">+ Novo aluno / plano</button><div id="pilatesList" style="margin-top:12px"></div></div>
+  </section>
+
+  <!-- FINANCEIRO -->
+  <section class="section" id="sec-financeiro">
+    <div class="grid" id="finKpis"></div>
+    <div class="card"><h2>Lançamentos</h2><p class="sub">Entradas e saídas em dinheiro, Pix, cartão e transferência. Lançamentos nunca são apagados silenciosamente — ficam no histórico.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" onclick="openFinance('entrada')">+ Entrada</button><button class="btn btn-ghost" onclick="openFinance('saida')">+ Despesa / saída</button>
+    <select id="finFilter" onchange="renderFinance()" style="width:auto"><option value="">Todos</option><option value="pendente">Pendentes / a receber</option><option value="entrada">Entradas</option><option value="saida">Saídas</option></select></div>
+    <div id="financeList" style="margin-top:12px"></div></div>
+    <div class="card"><h2>Fornecedores e categorias</h2><p class="sub">Categorias de despesa: Aluguel · Materiais · Equipamentos · Marketing · Impostos · Equipe · Outros. Fornecedores são registrados no campo “Descrição/fornecedor” de cada despesa, e aparecem no histórico.</p></div>
+  </section>
+
+  <!-- ESTOQUE -->
+  <section class="section" id="sec-estoque">
+    <div class="card"><h2>Estoque</h2><p class="sub">Alerta automático quando um produto chega a 5 unidades ou menos.</p>
+    <button class="btn btn-primary" onclick="openStock()">+ Novo produto</button><div id="stockList" style="margin-top:12px"></div></div>
+    <div class="card"><h2>Movimentações</h2><div id="stockMoves"></div></div>
+  </section>
+
+  <!-- CAIXA -->
+  <section class="section" id="sec-caixa">
+    <div class="card"><h2>Fechamento de caixa do dia</h2><p class="sub">Saldo esperado = saldo inicial + entradas − saídas − sangrias. A diferença mostra se bateu com o valor contado.</p>
+    <div class="formgrid">
+      <div><label>Saldo inicial (R$)</label><input type="number" id="cxIni" value="0" oninput="saveData()"></div>
+      <div><label>Sangrias (R$)</label><input type="number" id="cxSangria" value="0" oninput="saveData()"></div>
+      <div><label>Valor contado (R$)</label><input type="number" id="cxContado" value="0" oninput="saveData()"></div>
+      <div><label>Observações</label><input id="cxObs" placeholder="Opcional" oninput="saveData()"></div>
+    </div>
+    <div id="cxCalc" style="margin:14px 0"></div>
+    <button class="btn btn-primary" onclick="calcCaixa()">Calcular</button> <button class="btn btn-pink" onclick="closeCaixa()">Fechar caixa de hoje</button></div>
+    <div class="card"><h2>Histórico de fechamentos</h2><div id="caixaHist"></div></div>
+  </section>
+
+  <!-- RAPIDO -->
+  <section class="section" id="sec-rapido">
+    <div class="card quickbox"><h2>⚡ Lançamento rápido</h2><p class="sub">Cole a mensagem do WhatsApp ou digite livremente. O PAINEL MP interpreta, mostra o que entendeu e só salva depois da sua confirmação.</p>
+    <textarea id="quickText" placeholder="Ex.: Ana pagou R$ 220 no Pix"></textarea>
+    <div class="chips">
+      <button class="chip" onclick="setQuick(this)">Maria realizou fisioterapia hoje</button>
+      <button class="chip" onclick="setQuick(this)">João fechou mais 10 sessões por R$ 630</button>
+      <button class="chip" onclick="setQuick(this)">Ana pagou R$ 220 no Pix</button>
+      <button class="chip" onclick="setQuick(this)">Pedro faltou hoje</button>
+      <button class="chip" onclick="setQuick(this)">Comprei 5 unidades de fita kinesio por R$ 100</button>
+    </div>
+    <div style="margin-top:14px"><button class="btn btn-primary" onclick="parseQuick()">Interpretar mensagem</button></div>
+    <div id="quickPreview"></div></div>
+  </section>
+
+  <!-- HISTORICO -->
+  <section class="section" id="sec-historico">
+    <div class="card"><h2>Histórico de alterações</h2><p class="sub">Tudo que é criado, editado ou baixado fica registrado com data, hora e responsável (Mirella). Nada é apagado em silêncio.</p><div id="auditList"></div></div>
+  </section>
+
+  <!-- CONFIG -->
+  <section class="section" id="sec-config">
+    <div class="card"><h2>Conectar o Supabase (banco de dados)</h2><p class="sub">Enquanto você não conectar, o painel já salva tudo automaticamente neste aparelho (no armazenamento do navegador): pode fechar e reabrir que pacientes, pacotes, sessões, Pilates, financeiro, estoque, caixa e histórico continuam aqui. Para sincronizar entre aparelhos, crie o projeto no Supabase e cole a URL e a chave <b>anon public</b> — nunca a service_role.</p>
+    <label>URL do projeto</label><input id="sbUrl" placeholder="https://xxxx.supabase.co" oninput="saveData()">
+    <label>Chave anon public</label><input id="sbKey" placeholder="eyJ…" oninput="saveData()">
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" onclick="saveData();toast('Configuração guardada neste aparelho. Rode o SQL abaixo no Supabase para ativar a sincronização.')">Guardar configuração</button>
+    <button class="btn btn-ghost" onclick="exportData()">⬇ Exportar backup (JSON)</button>
+    <label class="btn btn-ghost" style="display:inline-flex;align-items:center;cursor:pointer">⬆ Importar backup<input type="file" accept=".json" style="display:none" onchange="importData(event)"></label></div></div>
+
+    <div class="card"><h2>1) Script SQL — criar as tabelas no Supabase</h2><p class="sub">No Supabase: SQL Editor → New query → cole e clique em Run. Inclui RLS: cada usuária autenticada só acessa os próprios dados.</p>
+    <button class="btn btn-ghost btn-sm" onclick="copySql()">Copiar SQL</button>
+    <pre id="sqlBlock">create extension if not exists pgcrypto;
+create table if not exists pacientes (id uuid primary key default gen_random_uuid(), owner uuid references auth.users not null, nome text not null, telefone text, nascimento date, inicio date, tipo text, obs text, ativo boolean default true, created_at timestamptz default now());
+create table if not exists pacotes (id uuid primary key default gen_random_uuid(), owner uuid references auth.users not null, paciente_id uuid references pacientes(id), total int not null, valor numeric(10,2), validade_dias int, created_at timestamptz default now());
+create table if not exists sessoes (id uuid primary key default gen_random_uuid(), owner uuid references auth.users not null, pacote_id uuid references pacotes(id), paciente_id uuid references pacientes(id), data date not null, profissional text, tipo text default 'sessao', created_at timestamptz default now());
+create table if not exists pilates (id uuid primary key default gen_random_uuid(), owner uuid references auth.users not null, paciente_id uuid references pacientes(id), plano int not null, mensalidade numeric(10,2), status_pagamento text default 'pendente', faltas int default 0, presencas int default 0, created_at timestamptz default now());
+create table if not exists financeiro (id uuid primary key default gen_random_uuid(), owner uuid references auth.users not null, tipo text not null, descricao text, categoria text, valor numeric(10,2) not null, forma text, status text default 'pago', vencimento date, data date default current_date, created_at timestamptz default now());
+create table if not exists estoque (id uuid primary key default gen_random_uuid(), owner uuid references auth.users not null, nome text not null, categoria text, qtd int default 0, custo numeric(10,2), preco numeric(10,2), created_at timestamptz default now());
+create table if not exists estoque_mov (id uuid primary key default gen_random_uuid(), owner uuid references auth.users not null, produto_id uuid references estoque(id), tipo text, qtd int, data timestamptz default now());
+create table if not exists caixa (id uuid primary key default gen_random_uuid(), owner uuid references auth.users not null, data date unique, saldo_inicial numeric(10,2), sangrias numeric(10,2), esperado numeric(10,2), contado numeric(10,2), diferenca numeric(10,2), obs text, created_at timestamptz default now());
+create table if not exists auditoria (id uuid primary key default gen_random_uuid(), owner uuid references auth.users not null, operacao text, entidade text, antes text, depois text, created_at timestamptz default now());
+alter table pacientes enable row level security; alter table pacotes enable row level security; alter table sessoes enable row level security; alter table pilates enable row level security; alter table financeiro enable row level security; alter table estoque enable row level security; alter table estoque_mov enable row level security; alter table caixa enable row level security; alter table auditoria enable row level security;
+-- Repita para cada tabela (exemplo em pacientes):
+create policy "dona acessa os proprios dados" on pacientes for all using (auth.uid() = owner) with check (auth.uid() = owner);</pre></div>
+
+    <div class="card"><h2>2) Publicar no GitHub Pages</h2><p class="sub">1. Crie um repositório no GitHub · 2. Envie este arquivo como <b>index.html</b> · 3. Settings → Pages → Branch: main / root → Save · 4. Abra o endereço gerado (seuusuario.github.io/painel-mp).</p>
+    <h2 style="margin-top:16px">3) Instalar no iPhone</h2><p class="sub">Abra o endereço no <b>Safari</b> → botão Compartilhar (quadradinho com seta para cima) → <b>Adicionar à Tela de Início</b> → Adicionar. O PAINEL MP vira um ícone “MP” e abre como aplicativo, em tela cheia.</p>
+    <p class="sub">Clínica: Rua Coronel Rodrigues Simões, 511, São Manuel – SP · WhatsApp (14) 99823-7667 · @fisiomirellap · Seg–Sex, 7h–19h. Regras: cancelamento com 12h de antecedência; reposição com aviso de pelo menos 1h; tolerância de atraso de 15 min.</p></div>
+  </section>
+
+  <p style="color:var(--muted);font-size:12.5px;text-align:center;margin-top:20px">PAINEL MP — Mirella Passaroni Fisioterapeuta · CREFITO 3/266243-F · Salvamento automático neste aparelho a cada alteração. Os dados ficam salvos aqui até você conectar o Supabase — e vale exportar um backup em JSON de vez em quando, em Ajustes.</p>
+</div>
+</div>
+
+<nav class="bottomnav" id="bottomNav"></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var NAV=[['dashboard','Início','🏠'],['pacientes','Pacientes','👥'],['fisio','Fisio','🩺'],['pilates','Pilates','🧘'],['financeiro','Financeiro','💰'],['estoque','Estoque','📦'],['caixa','Caixa','🧾'],['rapido','Rápido','⚡'],['historico','Histórico','🕘'],['config','Ajustes','⚙️']];
+var TITLES={dashboard:'Dashboard',pacientes:'Pacientes',fisio:'Fisioterapia',pilates:'Pilates',financeiro:'Financeiro',estoque:'Estoque',caixa:'Fechamento de Caixa',rapido:'Lançamento Rápido',historico:'Histórico de Alterações',config:'Configuração e Instalação'};
+var S={patients:[],packages:[],sessions:[],pilates:[],finances:[],stock:[],moves:[],closings:[],audit:[],reminders:['Conferir pacotes perto do fim','Enviar parabéns aos aniversariantes']};
+var uid=1; function id(){return uid++}
+/* SALVAMENTO AUTOMÁTICO NESTE APARELHO (localStorage) */
+var STORAGE_KEY='painel-mp-dados-v1';
+var DATA_KEYS=['patients','packages','sessions','pilates','finances','stock','moves','closings','audit','reminders'];
+var lastSavedAt=null; var saveFailed=false;
+function fmtSaved(iso){try{var d=new Date(iso);return d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR')}catch(e){return ''}}
+function updateSaveStatus(){var main=document.getElementById('saveStatus');var side=document.getElementById('saveStatusSide');var txt;if(saveFailed){txt='⚠ Não foi possível salvar neste aparelho — exporte o backup em JSON em Ajustes.'}else if(lastSavedAt){txt='✓ Salvo automaticamente · último salvamento '+fmtSaved(lastSavedAt)+' · neste aparelho'}else{txt='✓ Salvamento automático ativado — tudo que você cadastrar fica salvo neste aparelho, mesmo ao fechar ou recarregar a página.'}if(main)main.textContent=txt;if(side)side.textContent=lastSavedAt&&!saveFailed?('✓ Salvo automaticamente · '+fmtSaved(lastSavedAt)):txt}
+function saveData(){try{var payload={v:1,savedAt:new Date().toISOString(),uid:uid,data:S,settings:{sbUrl:document.getElementById('sbUrl')?document.getElementById('sbUrl').value:'',sbKey:document.getElementById('sbKey')?document.getElementById('sbKey').value:'',cxIni:document.getElementById('cxIni')?document.getElementById('cxIni').value:'',cxSangria:document.getElementById('cxSangria')?document.getElementById('cxSangria').value:'',cxContado:document.getElementById('cxContado')?document.getElementById('cxContado').value:'',cxObs:document.getElementById('cxObs')?document.getElementById('cxObs').value:''}};localStorage.setItem(STORAGE_KEY,JSON.stringify(payload));lastSavedAt=payload.savedAt;saveFailed=false}catch(e){saveFailed=true}updateSaveStatus()}
+function loadData(){var raw=null;try{raw=localStorage.getItem(STORAGE_KEY)}catch(e){}if(!raw)return;try{var payload=JSON.parse(raw);if(!payload||!payload.data)return;DATA_KEYS.forEach(function(k){if(payload.data[k]!=null)S[k]=payload.data[k]});if(payload.savedAt)lastSavedAt=payload.savedAt;var maxId=0;['patients','packages','sessions','pilates','finances','stock'].forEach(function(k){(S[k]||[]).forEach(function(x){if(x&&typeof x.id==='number'&&x.id>maxId)maxId=x.id})});uid=Math.max(maxId+1,payload.uid||1);if(payload.settings){var st=payload.settings;if(st.sbUrl&&document.getElementById('sbUrl'))document.getElementById('sbUrl').value=st.sbUrl;if(st.sbKey&&document.getElementById('sbKey'))document.getElementById('sbKey').value=st.sbKey;if(st.cxIni!==''&&st.cxIni!=null&&document.getElementById('cxIni'))document.getElementById('cxIni').value=st.cxIni;if(st.cxSangria!==''&&st.cxSangria!=null&&document.getElementById('cxSangria'))document.getElementById('cxSangria').value=st.cxSangria;if(st.cxContado!==''&&st.cxContado!=null&&document.getElementById('cxContado'))document.getElementById('cxContado').value=st.cxContado;if(st.cxObs&&document.getElementById('cxObs'))document.getElementById('cxObs').value=st.cxObs}}catch(e){}}
+window.addEventListener('beforeunload',function(){saveData()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')saveData()});
+function money(v){return 'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function today(){return '2026-12-08'} function nowT(){return new Date().toLocaleString('pt-BR')}
+function log(op,ent,antes,depois){S.audit.unshift({t:nowT(),op:op,ent:ent,antes:antes||'—',depois:depois||'—',user:'Mirella'});renderAudit();saveData()}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},3400)}
+function esc(s){return String(s==null?'':s).replace(/</g,'&lt;')}
+function findPatient(name){if(!name)return null;name=name.toLowerCase();for(var i=0;i<S.patients.length;i++){if(S.patients[i].name.toLowerCase().indexOf(name)>-1)return S.patients[i]}return null}
+function findOrCreatePatient(first){var p=findPatient(first);if(p)return p;p={id:id(),name:first,phone:'',birth:'',start:today(),type:'Fisioterapia',obs:'',active:true};S.patients.push(p);log('Criação','Paciente','—',first);return p}
+
+/* NAV */
+function buildNav(){var h='',b='';NAV.forEach(function(n){h+='<button class="navbtn" data-nav="'+n[0]+'" onclick="go(\''+n[0]+'\')"><span class="ico">'+n[2]+'</span>'+n[1]+'</button>';if(['dashboard','pacientes','fisio','financeiro','rapido'].indexOf(n[0])>-1)b+='<button data-nav="'+n[0]+'" onclick="go(\''+n[0]+'\')"><span class="bi">'+n[2]+'</span>'+n[1]+'</button>'});b+='<button data-nav="config" onclick="go(\'config\')"><span class="bi">☰</span>Mais</button>';document.getElementById('sideNav').innerHTML=h;document.getElementById('bottomNav').innerHTML=b;markNav('dashboard')}
+function markNav(k){document.querySelectorAll('[data-nav]').forEach(function(e){e.classList.toggle('active',e.getAttribute('data-nav')===k)})}
+function go(k){document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});document.getElementById('sec-'+k).classList.add('active');document.getElementById('pageTitle').textContent=TITLES[k];markNav(k);window.scrollTo(0,0);renderAll()}
+
+/* MODAL */
+function openSheet(html){document.getElementById('sheet').innerHTML=html+'<button class="btn btn-ghost" style="width:100%;margin-top:14px" onclick="closeSheet()">Fechar</button>';document.getElementById('modal').classList.add('open')}
+function closeSheet(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal')closeSheet()});
+
+/* DASHBOARD */
+function monthFin(){var e=0,s=0;S.finances.forEach(function(f){if(f.status==='pago'){if(f.type==='entrada')e+=+f.value;else s+=+f.value}});return{e:e,s:s,saldo:e-s}}
+function renderDash(){var mf=monthFin();var sessMonth=S.sessions.filter(function(x){return x.type==='sessao'}).length;var todaySess=S.sessions.filter(function(x){return x.date===today()}).length;
+var ending=S.packages.filter(function(p){return pkgLeft(p)<=2&&pkgLeft(p)>=0&&p.total>0}).length;var pend=S.finances.filter(function(f){return f.status==='pendente'}).length;var low=S.stock.filter(function(x){return x.qty<=5}).length;
+var k=[['Pacientes ativos',S.patients.filter(function(p){return p.active}).length,'cadastrados no painel'],['Atendimentos hoje',todaySess,'sessões e presenças de hoje'],['Sessões no mês',sessMonth,'fisioterapia + pilates'],['Pacotes acabando',ending,'com 2 ou menos restantes'],['Pagamentos pendentes',pend,'contas a receber'],['Faturamento do mês',money(mf.e),'entradas pagas'],['Despesas do mês',money(mf.s),'saídas pagas'],['Saldo financeiro',money(mf.saldo),'entradas − saídas']];
+document.getElementById('kpis').innerHTML=k.map(function(x){return '<div class="kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><em>'+x[2]+'</em></div>'}).join('')+'<div class="kpi"><small>Estoque</small><strong>'+S.stock.length+' produtos</strong><em>'+low+' em alerta baixo</em></div>';
+/* bars */var max=Math.max(mf.e,mf.s,1);document.getElementById('chartBars').innerHTML='<div style="display:flex;gap:18px;align-items:end;height:130px;padding-top:10px"><div style="flex:1;text-align:center"><div style="background:linear-gradient(180deg,var(--green2),var(--green));height:'+Math.max(8,mf.e/max*100)+'px;border-radius:10px 10px 0 0"></div><small>Entradas<br><b>'+money(mf.e)+'</b></small></div><div style="flex:1;text-align:center"><div style="background:linear-gradient(180deg,var(--pink2),var(--pink));height:'+Math.max(8,mf.s/max*100)+'px;border-radius:10px 10px 0 0"></div><small>Saídas<br><b>'+money(mf.s)+'</b></small></div></div>';
+var byPay={};S.finances.forEach(function(f){if(f.type==='entrada'&&f.status==='pago')byPay[f.method]=(byPay[f.method]||0)+ +f.value});var keys=Object.keys(byPay);document.getElementById('chartPay').innerHTML=keys.length?keys.map(function(kk){return '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)"><span>'+kk+'</span><b>'+money(byPay[kk])+'</b></div>'}).join(''):'<div class="empty">Nenhum recebimento ainda. Lance o primeiro em Financeiro ou no Lançamento Rápido.</div>';
+/* birthdays */var bd=S.patients.filter(function(p){return p.birth&&p.birth.slice(5,7)==='12'});document.getElementById('birthdays').innerHTML=bd.length?bd.map(function(p){return '<div style="padding:7px 0;border-bottom:1px solid var(--line)">🎂 <b>'+esc(p.name)+'</b> — dia '+p.birth.slice(8,10)+'/12 '+(p.phone?'· '+esc(p.phone):'')+'</div>'}).join(''):'<div class="empty">Nenhum aniversariante em dezembro entre os pacientes cadastrados.</div>';
+/* reminders */var auto=[];S.packages.forEach(function(p){if(pkgLeft(p)<=2)auto.push('📦 Pacote de '+pname(p.patientId)+' está acabando: '+pkgLeft(p)+' restantes.')});S.finances.forEach(function(f){if(f.status==='pendente')auto.push('💰 Pendente: '+esc(f.desc)+' — '+money(f.value))});S.stock.forEach(function(x){if(x.qty<=5)auto.push('📦 Estoque baixo: '+esc(x.name)+' ('+x.qty+' un)')});
+var all=S.reminders.map(function(r){return '• '+esc(r)}).concat(auto);document.getElementById('reminders').innerHTML=all.length?all.map(function(r){return '<div style="padding:7px 0;border-bottom:1px solid var(--line)">'+r+'</div>'}).join(''):'<div class="empty">Tudo em dia por aqui.</div>'}
+function addReminder(){var v=document.getElementById('newReminder').value.trim();if(!v)return;S.reminders.push(v);document.getElementById('newReminder').value='';log('Criação','Lembrete','—',v);renderDash();toast('Lembrete adicionado.')}
+function pname(pid){var p=S.patients.filter(function(x){return x.id===pid})[0];return p?esc(p.name):'Paciente'}
+function pkgLeft(pk){var used=S.sessions.filter(function(s){return s.pkgId===pk.id&&(s.type==='sessao'||s.type==='falta')}).length;return pk.total-used}
+
+/* PATIENTS */
+function openPatient(pid){var p=pid?S.patients.filter(function(x){return x.id===pid})[0]:null;openSheet('<h2 style="margin:0 0 6px">'+(p?'Editar paciente':'Novo paciente')+'</h2><label>Nome completo</label><input id="pName" value="'+(p?esc(p.name):'')+'"><label>Telefone / WhatsApp</label><input id="pPhone" value="'+(p?esc(p.phone):'')+'" placeholder="(14) 9…"><div class="formgrid"><div><label>Nascimento</label><input type="date" id="pBirth" value="'+(p?p.birth:'')+'"></div><div><label>Início do tratamento</label><input type="date" id="pStart" value="'+(p?p.start:today())+'"></div></div><label>Tipo de atendimento</label><select id="pType"><option>Fisioterapia</option><option>Pilates</option><option>Fisioterapia + Pilates</option><option>Acupuntura</option><option>Outras terapias</option></select><label>Observações</label><textarea id="pObs">'+(p?esc(p.obs):'')+'</textarea><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="savePatient('+(p?p.id:'null')+')">Salvar paciente</button>'+(p?'<button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="patientDetail('+p.id+')">Ver histórico completo</button>':''));if(p)document.getElementById('pType').value=p.type}
+function savePatient(pid){var name=document.getElementById('pName').value.trim();if(!name){toast('Informe o nome.');return}var data={name:name,phone:document.getElementById('pPhone').value,birth:document.getElementById('pBirth').value,start:document.getElementById('pStart').value,type:document.getElementById('pType').value,obs:document.getElementById('pObs').value,active:true};
+if(pid){var p=S.patients.filter(function(x){return x.id===pid})[0];var old=p.name;Object.assign(p,data);log('Edição','Paciente',old,name)}else{data.id=id();S.patients.push(data);log('Criação','Paciente','—',name)}closeSheet();renderAll();toast('Paciente salvo.')}
+function patientDetail(pid){var p=S.patients.filter(function(x){return x.id===pid})[0];var sess=S.sessions.filter(function(s){return s.patientId===pid});var fin=S.finances.filter(function(f){return f.patientId===pid});openSheet('<h2 style="margin:0">'+esc(p.name)+'</h2><p style="color:var(--muted)">'+esc(p.type)+' · '+(p.phone||'')+'<br>Início: '+(p.start||'—')+' · Nascimento: '+(p.birth||'—')+'<br>'+esc(p.obs||'')+'</p><h3>Histórico de atendimentos</h3>'+(sess.length?sess.map(function(s){return '<div style="padding:6px 0;border-bottom:1px solid var(--line)">'+s.date+' — '+s.type+' · '+esc(s.pro||'Mirella')+'</div>'}).join(''):'<p style="color:var(--muted)">Nenhum atendimento ainda.</p>')+'<h3>Histórico financeiro</h3>'+(fin.length?fin.map(function(f){return '<div style="padding:6px 0;border-bottom:1px solid var(--line)">'+f.date+' — '+esc(f.desc)+' · '+money(f.value)+' ('+f.status+')</div>'}).join(''):'<p style="color:var(--muted)">Nenhum lançamento ainda.</p>'))}
+function renderPatients(){var q=(document.getElementById('qPatient').value||'').toLowerCase();var list=S.patients.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1});document.getElementById('patientList').innerHTML=list.length?'<table><thead><tr><th>Nome</th><th>Tipo</th><th>Telefone</th><th></th></tr></thead><tbody>'+list.map(function(p){return '<tr><td><b>'+esc(p.name)+'</b><br><small style="color:var(--muted)">Início '+(p.start||'—')+'</small></td><td><span class="badge b-pink">'+esc(p.type)+'</span></td><td>'+esc(p.phone||'—')+'</td><td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" onclick="patientDetail('+p.id+')">Histórico</button> <button class="btn btn-ghost btn-sm" onclick="openPatient('+p.id+')">Editar</button></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Nenhum paciente encontrado. Toque em “+ Novo paciente” para cadastrar o primeiro.</div>'}
+
+/* FISIO */
+function openPackage(){if(!S.patients.length){toast('Cadastre um paciente primeiro.');go('pacientes');return}openSheet('<h2 style="margin:0 0 6px">Novo pacote de fisioterapia</h2><label>Paciente</label><select id="pkPatient">'+S.patients.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join('')+'</select><label>Sessões contratadas</label><select id="pkTotal"><option>5</option><option>10</option><option>15</option><option>20</option></select><label>Valor (R$)</label><input type="number" id="pkValue" placeholder="Ex.: 630"><label>Profissional</label><input id="pkPro" value="Mirella Passaroni"><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="savePackage()">Salvar pacote</button><p style="font-size:13px;color:var(--muted)">Referência: 5x R$ 330 · 10x R$ 630 · 15x R$ 890 · avulsa R$ 70.</p>')}
+function savePackage(){var total=+document.getElementById('pkTotal').value;var val=+document.getElementById('pkValue').value||0;var pid=+document.getElementById('pkPatient').value;var pk={id:id(),patientId:pid,total:total,value:val,pro:document.getElementById('pkPro').value};S.packages.push(pk);if(val>0)S.finances.push({id:id(),patientId:pid,type:'entrada',desc:'Pacote '+total+' sessões — '+pname(pid),value:val,method:'Pix',status:'pendente',date:today(),category:'Fisioterapia'});log('Criação','Pacote','—',total+' sessões para '+pname(pid));closeSheet();renderAll();toast('Pacote criado e conta a receber gerada.')}
+function addSession(pkgId,type){var pk=S.packages.filter(function(x){return x.id===pkgId})[0];S.sessions.push({id:id(),pkgId:pkgId,patientId:pk.patientId,date:today(),pro:pk.pro||'Mirella',type:type});log('Registro','Sessão','—',type+' de '+pname(pk.patientId));renderAll();toast(type==='sessao'?'Sessão registrada.':type==='falta'?'Falta registrada.':'Reposição registrada.')}
+function renderFisio(){document.getElementById('packageList').innerHTML=S.packages.length?S.packages.map(function(pk){var left=pkgLeft(pk);var used=pk.total-left;var pct=Math.round(used/pk.total*100);return '<div style="border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>'+pname(pk.patientId)+'</b><span class="badge '+(left<=2?'b-bad':'b-ok')+'">'+left+' restantes de '+pk.total+'</span></div><div class="progress" style="margin:10px 0"><i style="width:'+pct+'%"></i></div><small style="color:var(--muted)">Realizadas: '+used+' · Valor: '+money(pk.value)+' · '+esc(pk.pro||'')+'</small><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" onclick="addSession('+pk.id+',\'sessao\')">✓ Registrar sessão</button><button class="btn btn-ghost btn-sm" onclick="addSession('+pk.id+',\'falta\')">Falta</button><button class="btn btn-ghost btn-sm" onclick="addSession('+pk.id+',\'reposicao\')">Reposição</button></div></div>'}).join(''):'<div class="empty">Nenhum pacote ainda.</div>';
+document.getElementById('sessionList').innerHTML=S.sessions.length?'<table><tbody>'+S.sessions.slice().reverse().map(function(s){return '<tr><td>'+s.date+'</td><td><b>'+pname(s.patientId)+'</b></td><td><span class="badge b-gray">'+s.type+'</span></td><td>'+esc(s.pro||'')+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Nenhuma sessão registrada.</div>'}
+
+/* PILATES */
+function openPilates(){if(!S.patients.length){toast('Cadastre um paciente primeiro.');go('pacientes');return}openSheet('<h2 style="margin:0 0 6px">Aluno de Pilates</h2><label>Paciente</label><select id="plPatient">'+S.patients.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join('')+'</select><label>Plano</label><select id="plPlan"><option value="1">1x/semana — R$ 160</option><option value="2">2x/semana — R$ 230</option><option value="3">3x/semana — R$ 260</option><option value="2">Kids 2x/semana — R$ 150</option></select><label>Mensalidade (R$)</label><input type="number" id="plValue" value="230"><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="savePilates()">Salvar</button>')}
+function savePilates(){var pid=+document.getElementById('plPatient').value;var plan=+document.getElementById('plPlan').value;var val=+document.getElementById('plValue').value||0;S.pilates.push({id:id(),patientId:pid,plan:plan,value:val,pay:'pendente',pres:0,faltas:0});S.finances.push({id:id(),patientId:pid,type:'entrada',desc:'Pilates '+plan+'x/sem — '+pname(pid),value:val,method:'Pix',status:'pendente',date:today(),category:'Pilates'});log('Criação','Pilates','—',pname(pid)+' '+plan+'x/sem');closeSheet();renderAll();toast('Aluno de Pilates salvo.')}
+function pilatesAct(pid2,act){var pl=S.pilates.filter(function(x){return x.id===pid2})[0];if(act==='pres'){pl.pres++;S.sessions.push({id:id(),pkgId:null,patientId:pl.patientId,date:today(),pro:'Mirella',type:'sessao'})}if(act==='falta'){pl.faltas++;S.sessions.push({id:id(),pkgId:null,patientId:pl.patientId,date:today(),pro:'Mirella',type:'falta'})}if(act==='pago'){pl.pay='pago';S.finances.forEach(function(f){if(f.patientId===pl.patientId&&f.category==='Pilates'&&f.status==='pendente')f.status='pago'})}log('Registro','Pilates','—',act+' — '+pname(pl.patientId));renderAll()}
+function renderPilates(){document.getElementById('pilatesList').innerHTML=S.pilates.length?'<table><thead><tr><th>Aluno</th><th>Plano</th><th>Mensalidade</th><th>Pagamento</th><th>Frequência</th><th></th></tr></thead><tbody>'+S.pilates.map(function(pl){return '<tr><td><b>'+pname(pl.patientId)+'</b></td><td>'+pl.plan+'x/semana</td><td>'+money(pl.value)+'</td><td><span class="badge '+(pl.pay==='pago'?'b-ok':'b-warn')+'">'+pl.pay+'</span></td><td>'+pl.pres+' presenças · '+pl.faltas+' faltas</td><td style="white-space:nowrap"><button class="btn btn-primary btn-sm" onclick="pilatesAct('+pl.id+',\'pres\')">Presença</button> <button class="btn btn-ghost btn-sm" onclick="pilatesAct('+pl.id+',\'falta\')">Falta</button> <button class="btn btn-ghost btn-sm" onclick="pilatesAct('+pl.id+',\'pago\')">Marcar pago</button></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Nenhum aluno de Pilates ainda.</div>'}
+
+/* FINANCE */
+function openFinance(type){openSheet('<h2 style="margin:0 0 6px">'+(type==='entrada'?'Nova entrada':'Nova despesa / saída')+'</h2><label>Descrição / fornecedor</label><input id="fDesc" placeholder="Ex.: Mensalidade Pilates — Maria"><label>Valor (R$)</label><input type="number" id="fValue"><div class="formgrid"><div><label>Forma</label><select id="fMethod"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option></select></div><div><label>Status</label><select id="fStatus"><option value="pago">Pago / recebido</option><option value="pendente">Pendente (a receber/pagar)</option></select></div></div><label>Categoria</label><select id="fCat"><option>Fisioterapia</option><option>Pilates</option><option>Terapias</option><option>Produtos</option><option>Aluguel</option><option>Materiais</option><option>Equipamentos</option><option>Marketing</option><option>Impostos</option><option>Equipe</option><option>Outros</option></select><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveFinance(\''+type+'\')">Salvar lançamento</button>')}
+function saveFinance(type){var d=document.getElementById('fDesc').value.trim();var v=+document.getElementById('fValue').value||0;if(!d||!v){toast('Preencha descrição e valor.');return}S.finances.push({id:id(),patientId:null,type:type,desc:d,value:v,method:document.getElementById('fMethod').value,status:document.getElementById('fStatus').value,date:today(),category:document.getElementById('fCat').value});log('Criação','Financeiro','—',d+' '+money(v));closeSheet();renderAll();toast('Lançamento salvo.')}
+function markPaid(fid){var f=S.finances.filter(function(x){return x.id===fid})[0];f.status='pago';log('Edição','Financeiro','pendente','pago — '+f.desc);renderAll();toast('Marcado como pago.')}
+function renderFinance(){var mf=monthFin();var pend=S.finances.filter(function(f){return f.status==='pendente'}).reduce(function(a,f){return a+ +f.value},0);document.getElementById('finKpis').innerHTML=[['Entradas (pagas)',money(mf.e)],['Saídas (pagas)',money(mf.s)],['Saldo',money(mf.saldo)],['A receber / pendente',money(pend)]].map(function(x){return '<div class="kpi"><small>'+x[0]+'</small><strong style="font-size:21px">'+x[1]+'</strong></div>'}).join('');
+var flt=document.getElementById('finFilter').value;var list=S.finances.filter(function(f){return !flt||f.status===flt||f.type===flt});document.getElementById('financeList').innerHTML=list.length?'<table><thead><tr><th>Data</th><th>Descrição</th><th>Forma</th><th>Valor</th><th>Status</th><th></th></tr></thead><tbody>'+list.slice().reverse().map(function(f){return '<tr><td>'+f.date+'</td><td><b>'+esc(f.desc)+'</b><br><small style="color:var(--muted)">'+esc(f.category||'')+'</small></td><td>'+f.method+'</td><td style="color:'+(f.type==='entrada'?'var(--green)':'var(--red)')+'"><b>'+(f.type==='entrada'?'+':'−')+' '+money(f.value)+'</b></td><td><span class="badge '+(f.status==='pago'?'b-ok':'b-warn')+'">'+f.status+'</span></td><td>'+(f.status==='pendente'?'<button class="btn btn-ghost btn-sm" onclick="markPaid('+f.id+')">Baixar</button>':'')+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Nenhum lançamento neste filtro.</div>'}
+
+/* STOCK */
+function openStock(){openSheet('<h2 style="margin:0 0 6px">Novo produto</h2><label>Nome</label><input id="sName"><label>Categoria</label><input id="sCat" placeholder="Ex.: Bandagens, Cremes, Acessórios"><div class="formgrid"><div><label>Quantidade</label><input type="number" id="sQty" value="0"></div><div><label>Custo (R$)</label><input type="number" id="sCost"></div></div><label>Preço de venda (R$)</label><input type="number" id="sPrice"><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveStock()">Salvar produto</button>')}
+function saveStock(){var n=document.getElementById('sName').value.trim();if(!n){toast('Informe o nome.');return}var q=+document.getElementById('sQty').value||0;S.stock.push({id:id(),name:n,cat:document.getElementById('sCat').value,qty:q,cost:+document.getElementById('sCost').value||0,price:+document.getElementById('sPrice').value||0});S.moves.unshift({date:nowT(),desc:'Cadastro de '+n+' ('+q+' un)'});log('Criação','Estoque','—',n);closeSheet();renderAll();toast('Produto salvo.')}
+function stockMove(sid,delta){var p=S.stock.filter(function(x){return x.id===sid})[0];p.qty=Math.max(0,p.qty+delta);S.moves.unshift({date:nowT(),desc:(delta>0?'Entrada':'Saída')+' — '+p.name+' ('+(delta>0?'+':'')+delta+') · saldo '+p.qty});log('Movimentação','Estoque',p.name,p.name+' qtd '+p.qty);renderAll()}
+function renderStock(){document.getElementById('stockList').innerHTML=S.stock.length?'<table><thead><tr><th>Produto</th><th>Qtd</th><th>Custo</th><th>Venda</th><th></th></tr></thead><tbody>'+S.stock.map(function(p){return '<tr><td><b>'+esc(p.name)+'</b><br><small style="color:var(--muted)">'+esc(p.cat||'')+'</small></td><td><span class="badge '+(p.qty<=5?'b-bad':'b-ok')+'">'+p.qty+' un</span></td><td>'+money(p.cost)+'</td><td>'+money(p.price)+'</td><td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" onclick="stockMove('+p.id+',1)">+ Entrada</button> <button class="btn btn-ghost btn-sm" onclick="stockMove('+p.id+',-1)">− Saída</button></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Nenhum produto cadastrado.</div>';document.getElementById('stockMoves').innerHTML=S.moves.length?S.moves.map(function(m){return '<div style="padding:7px 0;border-bottom:1px solid var(--line)">'+m.date+' — '+esc(m.desc)+'</div>'}).join(''):'<div class="empty">Sem movimentações.</div>'}
+
+/* CAIXA */
+function dayTotals(){var e=0,s=0,by={Pix:0,Dinheiro:0,'Cartão':0,'Transferência':0};S.finances.forEach(function(f){if(f.date===today()&&f.status==='pago'){if(f.type==='entrada'){e+=+f.value;by[f.method]=(by[f.method]||0)+ +f.value}else s+=+f.value}});return{e:e,s:s,by:by}}
+function calcCaixa(){var ini=+document.getElementById('cxIni').value||0;var sg=+document.getElementById('cxSangria').value||0;var ct=+document.getElementById('cxContado').value||0;var dt=dayTotals();var esp=ini+dt.e-dt.s-sg;var dif=ct-esp;document.getElementById('cxCalc').innerHTML='<div style="border:1px solid var(--line);border-radius:14px;padding:14px">Entradas hoje: <b>'+money(dt.e)+'</b> · Saídas: <b>'+money(dt.s)+'</b><br>Por forma: '+Object.keys(dt.by).map(function(k){return k+' '+money(dt.by[k])}).join(' · ')+'<br>Saldo esperado: <b>'+money(esp)+'</b> · Contado: <b>'+money(ct)+'</b> · Diferença: <b style="color:'+(dif===0?'var(--green)':'var(--red)')+'">'+money(dif)+'</b></div>';return{ini:ini,sg:sg,ct:ct,esp:esp,dif:dif}}
+function closeCaixa(){var c=calcCaixa();S.closings.unshift({date:today(),ini:c.ini,sg:c.sg,esp:c.esp,ct:c.ct,dif:c.dif,obs:document.getElementById('cxObs').value});log('Fechamento','Caixa','—','Esperado '+money(c.esp)+' · diferença '+money(c.dif));renderCaixa();toast('Caixa fechado e guardado no histórico.')}
+function renderCaixa(){calcCaixaSilent();document.getElementById('caixaHist').innerHTML=S.closings.length?S.closings.map(function(c){return '<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>'+c.date+'</b> — esperado '+money(c.esp)+' · contado '+money(c.ct)+' · diferença <b>'+money(c.dif)+'</b> '+(c.obs?'· '+esc(c.obs):'')+'</div>'}).join(''):'<div class="empty">Nenhum fechamento ainda.</div>'}
+function calcCaixaSilent(){var ini=+document.getElementById('cxIni').value||0;var sg=+document.getElementById('cxSangria').value||0;var ct=+document.getElementById('cxContado').value||0;var dt=dayTotals();var esp=ini+dt.e-dt.s-sg;document.getElementById('cxCalc').innerHTML='<div style="border:1px solid var(--line);border-radius:14px;padding:14px">Entradas hoje: <b>'+money(dt.e)+'</b> · Saídas hoje: <b>'+money(dt.s)+'</b><br>Saldo esperado até agora: <b>'+money(esp)+'</b></div>'}
+
+/* QUICK LAUNCH */
+var pendingQuick=null;
+function setQuick(el){document.getElementById('quickText').value=el.textContent}
+function parseQuick(){var txt=document.getElementById('quickText').value.trim();if(!txt){toast('Digite ou cole uma mensagem.');return}var low=txt.toLowerCase();var valMatch=txt.match(/R\$\s*([\d.,]+)/i);var val=valMatch?parseFloat(valMatch[1].replace('.','').replace(',','.')):0;var first=txt.split(/\s+/)[0].replace(/[.,]/g,'');var method=low.indexOf('pix')>-1?'Pix':low.indexOf('cart')>-1?'Cartão':low.indexOf('dinheiro')>-1?'Dinheiro':low.indexOf('transfer')>-1?'Transferência':'Pix';var action=null,desc='';
+var sessMatch=txt.match(/(\d+)\s*sess/i);var buyMatch=txt.match(/comprei\s+(\d+)\s+unidades?\s+d[eo]\s+(.+?)(?:\s+por|\s*$)/i);
+if(low.indexOf('faltou')>-1||low.indexOf('falta')>-1){action='falta';desc=first+' faltou hoje'}
+else if(buyMatch){action='compra';desc='Compra de '+buyMatch[1]+' un de '+buyMatch[2]}
+else if(low.indexOf('fechou')>-1&&sessMatch){action='pacote';desc=first+' fechou '+sessMatch[1]+' sessões'}
+else if(low.indexOf('pagou')>-1){action='pagamento';desc=first+' pagou '+money(val)+' no '+method}
+else if(low.indexOf('realizou')>-1||low.indexOf('fez fisioterapia')>-1||low.indexOf('fez pilates')>-1){action='sessao';desc=first+' realizou atendimento hoje'}
+else{action='anotacao';desc=txt}
+pendingQuick={action:action,first:first,val:val,method:method,desc:desc,buy:buyMatch,sess:sessMatch?+sessMatch[1]:0,raw:txt};
+document.getElementById('quickPreview').innerHTML='<div style="border:2px solid var(--green2);border-radius:14px;padding:16px;margin-top:14px"><b>Entendi assim — confira antes de salvar:</b><p style="margin:8px 0">Tipo: <span class="badge b-ok">'+action+'</span><br>Descrição: '+esc(desc)+(val?'<br>Valor: <b>'+money(val)+'</b>':'')+'<br>Paciente: '+esc(first)+'</p><button class="btn btn-primary" onclick="confirmQuick()">✓ Confirmar e salvar</button> <button class="btn btn-ghost" onclick="document.getElementById(\'quickPreview\').innerHTML=\'\'">Cancelar</button></div>'}
+function confirmQuick(){if(!pendingQuick)return;var q=pendingQuick;var p=findOrCreatePatient(q.first);
+if(q.action==='sessao'){var pk=S.packages.filter(function(x){return x.patientId===p.id})[0];S.sessions.push({id:id(),pkgId:pk?pk.id:null,patientId:p.id,date:today(),pro:'Mirella',type:'sessao'})}
+else if(q.action==='falta'){var pk2=S.packages.filter(function(x){return x.patientId===p.id})[0];S.sessions.push({id:id(),pkgId:pk2?pk2.id:null,patientId:p.id,date:today(),pro:'Mirella',type:'falta'});S.pilates.forEach(function(pl){if(pl.patientId===p.id)pl.faltas++})}
+else if(q.action==='pagamento'){S.finances.push({id:id(),patientId:p.id,type:'entrada',desc:q.desc,value:q.val,method:q.method,status:'pago',date:today(),category:'Fisioterapia'})}
+else if(q.action==='pacote'){var pk3={id:id(),patientId:p.id,total:q.sess||10,value:q.val,pro:'Mirella Passaroni'};S.packages.push(pk3);if(q.val)S.finances.push({id:id(),patientId:p.id,type:'entrada',desc:q.desc,value:q.val,method:q.method,status:'pago',date:today(),category:'Fisioterapia'})}
+else if(q.action==='compra'&&q.buy){var nome=q.buy[2].trim();var prod=null;S.stock.forEach(function(x){if(x.name.toLowerCase().indexOf(nome.toLowerCase())>-1)prod=x});if(!prod){prod={id:id(),name:nome,cat:'',qty:0,cost:q.val/ (+q.buy[1]||1),price:0};S.stock.push(prod)}prod.qty+= +q.buy[1];S.moves.unshift({date:nowT(),desc:'Entrada — '+nome+' (+'+q.buy[1]+')'});if(q.val)S.finances.push({id:id(),patientId:null,type:'saida',desc:q.desc,value:q.val,method:'Pix',status:'pago',date:today(),category:'Materiais'})}
+else{S.reminders.push(q.raw)}
+log('Lançamento rápido','WhatsApp',q.raw,q.desc);pendingQuick=null;document.getElementById('quickPreview').innerHTML='';document.getElementById('quickText').value='';renderAll();toast('Lançamento salvo com sucesso.');go('dashboard')}
+
+/* AUDIT / MISC */
+function renderAudit(){document.getElementById('auditList').innerHTML=S.audit.length?'<table><thead><tr><th>Data/hora</th><th>Operação</th><th>Item</th><th>Antes → Depois</th><th>Responsável</th></tr></thead><tbody>'+S.audit.map(function(a){return '<tr><td>'+a.t+'</td><td><span class="badge b-gray">'+a.op+'</span></td><td>'+esc(a.ent)+'</td><td>'+esc(a.antes)+' → '+esc(a.depois)+'</td><td>'+a.user+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Nenhuma alteração registrada ainda.</div>'}
+function copySql(){var t=document.getElementById('sqlBlock').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);toast('SQL copiado.')}
+function exportData(){var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='painel-mp-backup.json';a.click();toast('Backup exportado.')}
+function importData(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.data&&!d.patients)d=d.data;['patients','packages','sessions','pilates','finances','stock','moves','closings','audit','reminders'].forEach(function(k){if(d[k])S[k]=d[k]});var maxId=0;['patients','packages','sessions','pilates','finances','stock'].forEach(function(k){(S[k]||[]).forEach(function(x){if(x&&typeof x.id==='number'&&x.id>maxId)maxId=x.id})});uid=maxId+1;renderAll();saveData();toast('Backup importado e salvo neste aparelho.')}catch(e){toast('Arquivo inválido.')}};r.readAsText(f)}
+function updateSync(){var on=navigator.onLine;document.getElementById('syncText').textContent=on?'Sincronizado':'Offline — salvando neste aparelho';document.getElementById('syncDot').style.background=on?'var(--green2)':'#e0a100'}
+window.addEventListener('online',updateSync);window.addEventListener('offline',updateSync);
+function renderAll(){renderDash();renderPatients();renderFisio();renderPilates();renderFinance();renderStock();renderCaixa();renderAudit();saveData()}
+buildNav();loadData();updateSync();updateSaveStatus();renderAll();
+</script>
+</body>
+</html>
